@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مینی شبیه‌ساز اندروید — نصب و اجرای APK</title>
+    <link rel="stylesheet" href="css/emulator.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar__brand">
+            <span class="brand-logo">🤖</span>
+            <div>
+                <h1>مینی شبیه‌ساز اندروید و اجرای APK</h1>
+                <p>کنترل ماشین مجازی اندروید (QEMU / AVD / ADB)، نصب واقعی فایل‌های <code>.apk</code> و لمس مستقیم صفحه</p>
+            </div>
+        </div>
+        <div class="topbar__status">
+            <a href="/api/download-bundle" class="btn btn--primary btn--sm" title="دانلود کل برنامه برای اجرا روی ویندوز خودت">⬇️ دانلود نسخه ویندوز (.zip)</a>
+            <span id="adbBadge" class="badge badge--warn">در حال بررسی ADB...</span>
+            <span id="deviceBadge" class="badge badge--muted">بدون دستگاه فعال</span>
+            <button id="refreshStatusBtn" class="btn btn--ghost btn--sm" title="بروزرسانی وضعیت">🔄 بروزرسانی</button>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <!-- ستون راست: مدیریت شبیه‌ساز و نصب فایل‌های APK -->
+        <section class="panel panel--controls">
+            <!-- کارت ۱: اتصال و روشن کردن موتور شبیه‌ساز -->
+            <div class="card">
+                <div class="card__header">
+                    <h2>⚡ موتور شبیه‌ساز و اتصال دستگاه</h2>
+                    <button id="toggleSetupGuideBtn" class="btn btn--outline btn--xs">راهنمای نصب ۱ کلیکی SDK</button>
+                </div>
+
+                <div id="setupGuideBox" class="guide-box hidden">
+                    <p class="guide-box__title">🛠 راه‌اندازی اولیه روی سیستم خودت (بدون نیاز به Android Studio):</p>
+                    <p class="guide-box__desc">اگر هنوز موتور شبیه‌ساز اندروید (ADB + QEMU Emulator) روی کامپیوترت نصب نیست، فقط یک بار دستور زیر را در ترمینال اجرا کن تا همه‌چیز خودکار دانلود و یک گوشی مجازی Pixel ساخته شود:</p>
+                    <div class="code-tabs">
+                        <div class="code-block">
+                            <span>لینوکس / مک:</span>
+                            <code>bash scripts/setup_android_sdk.sh</code>
+                        </div>
+                        <div class="code-block">
+                            <span>ویندوز (PowerShell):</span>
+                            <code>powershell -ExecutionPolicy Bypass -File scripts\setup_android_sdk.ps1</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="deviceSelect">دستگاه / شبیه‌ساز متصل (ADB):</label>
+                        <select id="deviceSelect" class="input">
+                            <option value="">— هیچ دستگاه فعالی متصل نیست —</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="avdSelect">ماشین‌های مجازی موجود (AVD):</label>
+                        <div class="inline-row">
+                            <select id="avdSelect" class="input">
+                                <option value="">— بدون AVD —</option>
+                            </select>
+                            <button id="startAvdBtn" class="btn btn--primary" title="روشن کردن ماشین مجازی اندروید">▶️ روشن کردن</button>
+                            <button id="stopAvdBtn" class="btn btn--danger" title="خاموش کردن شبیه‌ساز">⏹</button>
+                        </div>
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="headlessCheck">
+                            <span>اجرای بدون پنجره اضافی (Headless — نمایش فقط داخل همین صفحه)</span>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adbConnectInput">یا اتصال شبکه‌ای به Waydroid / WSA / شبیه‌ساز خارجی:</label>
+                        <div class="inline-row">
+                            <input type="text" id="adbConnectInput" class="input ltr" placeholder="127.0.0.1:5555">
+                            <button id="adbConnectBtn" class="btn btn--secondary">اتصال ADB</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- کارت ۲: آپلود، تحلیل باینری و نصب فایل APK -->
+            <div class="card">
+                <div class="card__header">
+                    <h2>📦 نصب و تحلیل فایل APK</h2>
+                    <span class="hint-tag">Drag &amp; Drop</span>
+                </div>
+
+                <div id="apkDropzone" class="dropzone">
+                    <input type="file" id="apkFileInput" accept=".apk" hidden>
+                    <div class="dropzone__icon">📥</div>
+                    <p class="dropzone__title">فایل <code>.apk</code> اندروید را اینجا رها کن یا کلیک کن</p>
+                    <p class="dropzone__sub">استخراج خودکار نام پکیج، نسخه، مجوزها و معماری CPU + نصب با یک کلیک روی شبیه‌ساز</p>
+                    <label class="checkbox-row checkbox-row--center" onclick="event.stopPropagation()">
+                        <input type="checkbox" id="autoInstallCheck" checked>
+                        <span>بلافاصله پس از آپلود روی شبیه‌ساز نصب و اجرا شود</span>
+                    </label>
+                </div>
+
+                <div class="apk-list-header">
+                    <h3>فایل‌های APK آماده‌ی نصب (<span id="apkCount">0</span>)</h3>
+                </div>
+                <div id="apkList" class="apk-list">
+                    <p class="empty-note">هنوز فایل APK اضافه نشده است.</p>
+                </div>
+            </div>
+
+            <!-- کارت ۳: لیست پکیج‌های نصب‌شده روی گوشی و لاگ -->
+            <div class="card">
+                <div class="card__header">
+                    <h2>📱 اپ‌های نصب‌شده روی اندروید</h2>
+                    <button id="refreshPackagesBtn" class="btn btn--ghost btn--xs">لیست پکیج‌ها</button>
+                </div>
+                <div id="installedPackages" class="pkg-chips">
+                    <span class="empty-note">پس از اتصال شبیه‌ساز، اپ‌های نصب‌شده اینجا نمایش داده می‌شوند.</span>
+                </div>
+
+                <details class="log-drawer">
+                    <summary>📜 مشاهده لاگ زنده اندروید (ADB Logcat) و کنسول عملیات</summary>
+                    <div class="log-actions">
+                        <button id="fetchLogcatBtn" class="btn btn--ghost btn--xs">دریافت آخرین Logcat</button>
+                        <button id="clearConsoleBtn" class="btn btn--ghost btn--xs">پاک کردن کنسول</button>
+                    </div>
+                    <pre id="consoleOutput" class="console-box">آماده به کار...</pre>
+                </details>
+            </div>
+        </section>
+
+        <!-- ستون چپ: قاب گوشی اندروید (استریم زنده و لمسی + حالت پیش‌نمایش تعاملی) -->
+        <section class="panel panel--phone">
+            <div class="phone-toolbar">
+                <div class="mode-switch">
+                    <button id="modeLiveBtn" class="mode-btn active">📡 صفحه واقعی شبیه‌ساز (ADB Live)</button>
+                    <button id="modeSimBtn" class="mode-btn">✨ پیش‌نمایش محیط اندروید</button>
+                </div>
+                <div class="stream-controls" id="streamControls">
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="autoStreamCheck" checked>
+                        <span>استریم خودکار</span>
+                    </label>
+                    <button id="screenshotOnceBtn" class="btn btn--ghost btn--xs" title="بروزرسانی تصویر">📸 فریم جدید</button>
+                </div>
+            </div>
+
+            <!-- قاب گوشی -->
+            <div class="phone-frame">
+                <div class="phone-notch">
+                    <span class="phone-camera"></span>
+                    <span class="phone-speaker"></span>
+                </div>
+
+                <!-- نوار وضعیت اندروید -->
+                <div class="android-statusbar">
+                    <span id="statusClock">12:00</span>
+                    <div class="status-icons">
+                        <span>5G</span>
+                        <span>📶</span>
+                        <span>🔋 98%</span>
+                    </div>
+                </div>
+
+                <!-- حالت ۱: نمایشگر واقعی شبیه‌ساز اندروید با قابلیت کلیک و سوایپ -->
+                <div id="liveScreenContainer" class="phone-viewport">
+                    <canvas id="liveCanvas" width="360" height="740"></canvas>
+                    <div id="liveOverlayMsg" class="live-overlay">
+                        <div class="live-overlay__icon">📱</div>
+                        <h3>منتظر اتصال موتور شبیه‌ساز اندروید...</h3>
+                        <p>روی سیستم خودت یکی از AVDها رو استارت بزن یا دستور <code>adb connect</code> رو وارد کن تا تصویر واقعی اندروید همین‌جا پخش بشه و فایل‌های APK رو روش نصب و لمس کنی.</p>
+                        <button id="switchToPreviewBtn" class="btn btn--primary btn--sm">مشاهده پیش‌نمایش تعاملی اندروید</button>
+                    </div>
+                </div>
+
+                <!-- حالت ۲: لانچر تعاملی پیش‌نمایش (برای تست فوری در مرورگر حتی قبل از نصب QEMU) -->
+                <div id="simScreenContainer" class="phone-viewport hidden">
+                    <!-- صفحه هوم اندروید -->
+                    <div id="simHomeScreen" class="sim-home">
+                        <div class="sim-widget">
+                            <div class="sim-widget__time" id="simBigClock">12:00</div>
+                            <div class="sim-widget__date" id="simDateText">شنبه، ۸ آذر</div>
+                        </div>
+
+                        <div id="simAppGrid" class="sim-app-grid">
+                            <!-- آیکون اپ‌ها با جاوااسکریپت پر می‌شود (از جمله اپ TodoList و فایل‌های APK آپلودشده) -->
+                        </div>
+                    </div>
+
+                    <!-- پنجره اجرای اپ داخل پیش‌نمایش -->
+                    <div id="simActiveAppView" class="sim-app-view hidden">
+                        <div id="simActiveAppBody" class="sim-app-body"></div>
+                    </div>
+                </div>
+
+                <!-- دکمه‌های ناوبری پایین اندروید -->
+                <div class="android-navbar">
+                    <button id="navBackBtn" class="nav-btn" title="بازگشت (Back)">◀</button>
+                    <button id="navHomeBtn" class="nav-btn" title="صفحه اصلی (Home)">●</button>
+                    <button id="navRecentsBtn" class="nav-btn" title="برنامه‌های اخیر (Recents)">■</button>
+                </div>
+            </div>
+
+            <!-- نوار ارسال متن سریع به گوشی اندروید -->
+            <form id="sendTextForm" class="quick-keyboard">
+                <input type="text" id="androidTextInput" class="input" placeholder="تایپ متن و ارسال مستقیم به کیبورد اندروید...">
+                <button type="submit" class="btn btn--secondary btn--sm">ارسال متن ⌨️</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- مودال نمایش جزئیات فنی فایل APK -->
+    <div id="apkDetailModal" class="modal hidden">
+        <div class="modal__backdrop" id="closeModalBackdrop"></div>
+        <div class="modal__card">
+            <div class="modal__header">
+                <h3 id="modalApkTitle">مشخصات فایل APK</h3>
+                <button id="closeModalBtn" class="btn btn--ghost btn--xs">✖</button>
+            </div>
+            <div id="modalApkContent" class="modal__body"></div>
+        </div>
+    </div>
+
+    <script src="js/emulator.js"></script>
+</body>
+</html>

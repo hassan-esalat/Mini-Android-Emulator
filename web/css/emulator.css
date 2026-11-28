@@ -1,0 +1,852 @@
+@font-face {
+    font-family: "VazirMatn";
+    src: url("/repo-assets/fonts/Vazirmatn-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "VazirMatn";
+    src: url("/repo-assets/fonts/Vazirmatn-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+
+:root {
+    --bg-main: #0b1120;
+    --bg-card: #131c31;
+    --bg-card-alt: #1b2640;
+    --border-color: rgba(148, 163, 184, 0.16);
+    --text-primary: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #3ddc84;
+    --accent-dark: #25b868;
+    --blue: #38bdf8;
+    --danger: #f43f5e;
+    --warn: #fbbf24;
+    --radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "VazirMatn", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top left, #172554 0%, var(--bg-main) 48%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+code, pre, .ltr {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    direction: ltr;
+    unicode-bidi: embed;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* نوار بالا */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 26px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    flex-wrap: wrap;
+}
+
+.topbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-logo {
+    font-size: 2rem;
+    background: rgba(61, 220, 132, 0.14);
+    border: 1px solid rgba(61, 220, 132, 0.35);
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+}
+
+.topbar__brand h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.topbar__brand p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.topbar__status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    border: 1px solid transparent;
+}
+
+.badge--ok {
+    background: rgba(61, 220, 132, 0.15);
+    color: var(--accent);
+    border-color: rgba(61, 220, 132, 0.35);
+}
+
+.badge--warn {
+    background: rgba(251, 191, 36, 0.14);
+    color: var(--warn);
+    border-color: rgba(251, 191, 36, 0.35);
+}
+
+.badge--muted {
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--text-muted);
+    border-color: var(--border-color);
+}
+
+/* چیدمان اصلی */
+.workspace {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 22px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+}
+
+.panel--controls {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    gap: 10px;
+}
+
+.card__header h2 {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.hint-tag {
+    font-size: 0.72rem;
+    color: var(--blue);
+    background: rgba(56, 189, 248, 0.12);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+/* راهنمای نصب SDK */
+.guide-box {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px dashed rgba(56, 189, 248, 0.45);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+    font-size: 0.83rem;
+}
+
+.guide-box__title {
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 4px;
+}
+
+.guide-box__desc {
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.code-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.code-block {
+    background: #090d16;
+    padding: 8px 10px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.code-block span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.code-block code {
+    color: var(--accent);
+    font-size: 0.8rem;
+    overflow-x: auto;
+}
+
+/* فرم‌ها و دکمه‌ها */
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+
+.inline-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.input {
+    width: 100%;
+    background: #0d1424;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.input:focus {
+    border-color: var(--accent);
+}
+
+.checkbox-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    cursor: pointer;
+}
+
+.checkbox-row--center {
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.btn {
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 9px;
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.1s, opacity 0.15s, background 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn--primary {
+    background: var(--accent);
+    color: #052e16;
+}
+
+.btn--primary:hover:not(:disabled) {
+    background: var(--accent-dark);
+}
+
+.btn--secondary {
+    background: var(--blue);
+    color: #082f49;
+}
+
+.btn--danger {
+    background: rgba(244, 63, 94, 0.18);
+    color: #fda4af;
+    border: 1px solid rgba(244, 63, 94, 0.35);
+}
+
+.btn--outline {
+    background: transparent;
+    color: var(--blue);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.btn--ghost {
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--text-primary);
+}
+
+.btn--sm {
+    padding: 6px 11px;
+    font-size: 0.8rem;
+}
+
+.btn--xs {
+    padding: 4px 9px;
+    font-size: 0.75rem;
+}
+
+/* باکس Drag & Drop آپلود APK */
+.dropzone {
+    border: 2px dashed rgba(61, 220, 132, 0.4);
+    background: rgba(61, 220, 132, 0.04);
+    border-radius: 12px;
+    padding: 20px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.dropzone.dragover,
+.dropzone:hover {
+    background: rgba(61, 220, 132, 0.1);
+    border-color: var(--accent);
+}
+
+.dropzone__icon {
+    font-size: 2rem;
+    margin-bottom: 4px;
+}
+
+.dropzone__title {
+    font-weight: 700;
+    font-size: 0.92rem;
+}
+
+.dropzone__sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 3px;
+}
+
+/* لیست فایل‌های APK */
+.apk-list-header {
+    margin: 14px 0 8px;
+}
+
+.apk-list-header h3 {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+}
+
+.apk-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 290px;
+    overflow-y: auto;
+}
+
+.apk-item {
+    background: var(--bg-card-alt);
+    border: 1px solid var(--border-color);
+    border-radius: 11px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.apk-item__meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.apk-item__icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(61, 220, 132, 0.16);
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.apk-item__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.apk-item__title {
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.apk-item__sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.apk-item__actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.empty-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* پکیج‌های نصب‌شده و کنسول */
+.pkg-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+    max-height: 130px;
+    overflow-y: auto;
+}
+
+.pkg-chip {
+    background: #0d1424;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pkg-chip button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.78rem;
+}
+
+.log-drawer summary {
+    cursor: pointer;
+    font-size: 0.82rem;
+    color: var(--blue);
+    user-select: none;
+}
+
+.log-actions {
+    display: flex;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.console-box {
+    background: #060911;
+    color: #a7f3d0;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.75rem;
+    max-height: 190px;
+    overflow: auto;
+    white-space: pre-wrap;
+}
+
+/* ستون قاب موبایل اندروید */
+.panel--phone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 16px;
+}
+
+.phone-toolbar {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--bg-card);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    gap: 4px;
+}
+
+.mode-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 7px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.mode-btn.active {
+    background: var(--bg-card-alt);
+    color: var(--accent);
+}
+
+.stream-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px;
+}
+
+/* بدنه فیزیکی گوشی */
+.phone-frame {
+    width: 376px;
+    height: 760px;
+    background: #05070d;
+    border-radius: 42px;
+    padding: 12px;
+    border: 4px solid #293548;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 0 0 2px #0f172a;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.phone-notch {
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.phone-camera {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #1e293b;
+    border: 2px solid #0f172a;
+}
+
+.phone-speaker {
+    width: 46px;
+    height: 5px;
+    border-radius: 99px;
+    background: #1e293b;
+}
+
+.android-statusbar {
+    height: 26px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    color: #e2e8f0;
+    background: #0a0f1d;
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+    direction: ltr;
+}
+
+.status-icons {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.phone-viewport {
+    flex: 1;
+    position: relative;
+    background: #0f172a;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+#liveCanvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: pointer;
+    background: #000;
+}
+
+.live-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(165deg, rgba(15, 23, 42, 0.94), rgba(9, 13, 24, 0.97));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 26px;
+    gap: 12px;
+}
+
+.live-overlay__icon {
+    font-size: 3rem;
+}
+
+.live-overlay h3 {
+    font-size: 1rem;
+}
+
+.live-overlay p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* محیط پیش‌نمایش تعاملی اندروید */
+.sim-home {
+    flex: 1;
+    background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 50%, #064e3b 100%);
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+}
+
+.sim-widget {
+    text-align: center;
+    margin-top: 14px;
+}
+
+.sim-widget__time {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.1;
+}
+
+.sim-widget__date {
+    font-size: 0.85rem;
+    color: rgba(241, 245, 249, 0.8);
+}
+
+.sim-app-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px 8px;
+    margin-top: 28px;
+    margin-bottom: auto;
+}
+
+.sim-app-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.14s;
+}
+
+.sim-app-icon:hover {
+    transform: translateY(-3px);
+}
+
+.sim-app-icon__box {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.sim-app-icon__box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sim-app-icon__label {
+    font-size: 0.7rem;
+    color: #f8fafc;
+    max-width: 72px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sim-app-view {
+    flex: 1;
+    background: #ffffff;
+    color: #0f172a;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sim-app-body {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.sim-app-body iframe {
+    border: none;
+    width: 100%;
+    flex: 1;
+}
+
+/* نوار ناوبری اندروید */
+.android-navbar {
+    height: 42px;
+    background: #050811;
+    border-bottom-left-radius: 26px;
+    border-bottom-right-radius: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    direction: ltr;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    padding: 6px 20px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+.quick-keyboard {
+    width: 100%;
+    max-width: 376px;
+    display: flex;
+    gap: 8px;
+}
+
+/* مودال جزئیات APK */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+}
+
+.modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 7, 18, 0.75);
+}
+
+.modal__card {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 18px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.modal__body {
+    overflow-y: auto;
+    font-size: 0.84rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.kv-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.perm-list {
+    background: #090d16;
+    border-radius: 8px;
+    padding: 8px 12px;
+    max-height: 160px;
+    overflow-y: auto;
+    font-size: 0.76rem;
+}
